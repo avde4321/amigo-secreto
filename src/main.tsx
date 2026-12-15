@@ -1,0 +1,7 @@
+import React,{useState} from 'react';import {createRoot} from 'react-dom/client';import './style.css';
+type Pair={giver:string;receiver:string};
+function App(){const [names,setNames]=useState<string[]>([]);const [name,setName]=useState('');const [pairs,setPairs]=useState<Pair[]>([]);const [error,setError]=useState('');
+function add(){const n=name.trim();if(!n||names.some(x=>x.toLowerCase()===n.toLowerCase())){setError('Escribe un nombre único.');return;}setNames([...names,n]);setName('');setPairs([]);setError('');}
+function draw(){if(names.length<2)return;const a=[...names];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}setPairs(a.map((giver,i)=>({giver,receiver:a[(i+1)%a.length]})));}
+return <main><h1>🎁 Amigo Secreto</h1><p>Organiza tu intercambio de regalos.</p><form onSubmit={e=>{e.preventDefault();add();}}><input aria-label="Nombre del participante" value={name} onChange={e=>setName(e.target.value)} placeholder="Nombre del participante"/><button>Agregar</button></form>{error&&<p role="alert">{error}</p>}<ul>{names.map(n=><li key={n}>{n}<button onClick={()=>{setNames(names.filter(x=>x!==n));setPairs([]);}}>Quitar</button></li>)}</ul><button disabled={names.length<2} onClick={draw}>Realizar sorteo</button>{pairs.length>0&&<section><h2>Resultados del organizador</h2><p>Esta versión de prueba muestra todos los resultados.</p>{pairs.map(p=><p key={p.giver}>{p.giver} → {p.receiver}</p>)}</section>}</main>}
+createRoot(document.getElementById('root')!).render(<App/>);
