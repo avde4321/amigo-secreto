@@ -1,2 +1,2 @@
 # Amigo Secreto
-Aplicación web responsiva para sorteos de amigo secreto.
+Crear salas, compartir enlaces y revelar asignaciones persistentes sin login. MongoDB Atlas: AmigoSecreto/Sorteos. Importar el repositorio en Vercel y configurar MONGODB_URI como variable privada (rotar contraseña anterior). Autorizar red del backend en Atlas. En GitHub Settings > Secrets and variables > Actions > Variables crear VITE_API_URL con la URL HTTPS de Vercel. En Settings > Pages seleccionar GitHub Actions y ejecutar workflow. Sin autenticación, cualquiera con el enlace puede elegir otro nombre. No se muestran todas las asignaciones juntas. No guardar credenciales en GitHub.
